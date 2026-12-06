@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fire Tabacaria | Narguilé, Headshop e Delivery no DF</title>
+<meta name="description" content="Fire Tabacaria: narguilés, roshs, carvão, sedas, piteiras, vidros e acessórios. Lojas em Ceilândia e Samambaia, com delivery no DF. Proibido para menores de 18 anos.">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="icon" href="https://fire-tabacaria-lp.vercel.app/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d0d;--bg2:#131313;--ink:#f2efe9;--muted:#8f8a82;--line:#222;--acento:#ff7a00;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+body.travado{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;width:100%;height:auto}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 24px}
+.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.titulo{font-size:clamp(34px,5vw,60px);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin-top:16px}
+.texto{color:var(--muted);max-width:52ch;margin-top:20px}
+section{padding:120px 0;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border:1px solid var(--ink);font-size:14px;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.primario{background:var(--acento);border-color:var(--acento);color:#0d0d0d}
+.btn.primario:hover{background:#ff9a3d;border-color:#ff9a3d}
+.btn.pequeno{padding:9px 16px;font-size:13px}
+.btn.add{border-color:var(--line);color:var(--ink)}
+.btn.add:hover{border-color:var(--ink)}
+
+/* Cabeçalho */
+header{position:fixed;top:0;left:0;right:0;z-index:20;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgba(13,13,13,.72);border-bottom:1px solid transparent;transition:border-color .4s}
+header.rolou{border-color:var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
+.logo img{width:auto;height:36px}
+.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.links a{position:relative;transition:color .3s}
+.links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1px;background:var(--ink);transition:width .4s var(--ease)}
+.links a:hover{color:var(--ink)}
+.links a:hover::after{width:100%}
+.nav-dir{display:flex;align-items:center;gap:12px}
+.sacola-btn{position:relative;font-size:14px;padding:9px 14px;border:1px solid var(--line)}
+.sacola-btn .n{display:inline-grid;place-items:center;min-width:20px;height:20px;margin-left:6px;border-radius:10px;font-size:12px;background:var(--line);color:var(--muted);padding:0 5px}
+.sacola-btn .n.tem{background:var(--acento);color:#0d0d0d}
+@media (max-width:900px){.links{display:none}}
+
+/* Idade */
+.idade{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;background:rgba(13,13,13,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .5s var(--ease),visibility .5s}
+.idade.saiu{opacity:0;visibility:hidden}
+.idade-caixa{max-width:440px;text-align:center}
+.idade h2{font-size:30px;font-weight:500;letter-spacing:-.02em}
+.idade p{color:var(--muted);margin-top:14px;font-size:15px}
+.idade .botoes{display:flex;gap:12px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+.idade-msg{min-height:24px;margin-top:20px;color:var(--muted);font-size:14px}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:72px;border-top:0}
+.hero h1{font-size:clamp(52px,9vw,120px);font-weight:500;letter-spacing:-.05em;line-height:.98;margin-top:20px}
+.hero h1 span{color:var(--acento)}
+.hero .texto{font-size:18px}
+.hero .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.hero .meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:56px;color:var(--muted);font-size:13px}
+
+/* Números */
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.numeros div{background:var(--bg);padding:36px 28px}
+.numeros b{display:block;font-size:44px;font-weight:500;letter-spacing:-.03em}
+.numeros span{color:var(--muted);font-size:14px}
+
+/* Catálogo e combos */
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.card{background:var(--bg);display:flex;flex-direction:column;transition:background .5s var(--ease)}
+.card:hover{background:var(--bg2)}
+.card .foto{aspect-ratio:4/3;overflow:hidden;background:var(--bg2)}
+.card .foto img{height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card:hover .foto img{transform:scale(1.03)}
+.card .corpo{padding:24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:17px;font-weight:500}
+.card p{color:var(--muted);font-size:14px;flex:1}
+.card .btn{margin-top:14px;align-self:flex-start}
+.combos{grid-template-columns:repeat(4,1fr)}
+.combos .corpo ul{list-style:none;color:var(--muted);font-size:14px}
+.combos .corpo li::before{content:"— ";color:var(--line)}
+.nota{color:var(--muted);font-size:13px;margin-top:24px}
+
+/* Promo */
+.promo{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.promo .selo{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acento)}
+
+/* Delivery */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:64px}
+.passo b{display:block;font-size:13px;color:var(--acento);letter-spacing:.1em}
+.passo h3{font-size:22px;font-weight:500;margin-top:12px}
+.passo p{color:var(--muted);font-size:15px;margin-top:10px}
+
+/* Galeria */
+.galeria{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:56px;align-items:end}
+.galeria img{aspect-ratio:4/5;object-fit:cover;background:var(--bg2)}
+.galeria .duas{display:grid;gap:24px}
+.galeria .duas img{aspect-ratio:4/3}
+
+/* Lojas */
+.lojas{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.loja{background:var(--bg);padding:40px 32px;display:flex;flex-direction:column;gap:12px}
+.loja h3{font-size:22px;font-weight:500}
+.loja p{color:var(--muted);font-size:15px}
+.loja .acoes{display:flex;gap:10px;margin-top:auto;padding-top:18px;flex-wrap:wrap}
+
+/* Lista VIP e família */
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.insta{font-size:14px;color:var(--acento)}
+
+/* FAQ */
+.faq{margin-top:56px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 0;display:flex;justify-content:space-between;gap:24px;font-size:17px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--muted);font-weight:400;transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding:0 0 24px;max-width:70ch;font-size:15px}
+
+/* Final */
+.final{text-align:left}
+.final .titulo{font-size:clamp(44px,7vw,96px)}
+
+footer{border-top:1px solid var(--line);padding:64px 0 40px;color:var(--muted);font-size:13px}
+footer .colunas{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px}
+footer h4{color:var(--ink);font-weight:500;font-size:14px;margin-bottom:10px}
+footer p+p{margin-top:6px}
+footer .aviso{margin-top:40px;color:var(--muted);font-size:12px}
+@media (max-width:900px){
+  .grade,.combos{grid-template-columns:repeat(2,1fr)}
+  .passos,.numeros{grid-template-columns:1fr}
+  .galeria,.dois,.lojas{grid-template-columns:1fr}
+  footer .colunas{grid-template-columns:1fr 1fr}
+  section{padding:88px 0}
+}
+@media (max-width:520px){.grade,.combos{grid-template-columns:1fr}}
+
+/* Sacola */
+.sacola{position:fixed;inset:0;z-index:50;pointer-events:none}
+.sacola-fundo{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .4s var(--ease)}
+.sacola-painel{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .5s var(--ease);display:flex;flex-direction:column;padding:28px;gap:18px;overflow:auto}
+body.sacola-aberta .sacola{pointer-events:auto}
+body.sacola-aberta .sacola-fundo{opacity:1}
+body.sacola-aberta .sacola-painel{transform:none}
+.sacola-cab{display:flex;justify-content:space-between;align-items:center}
+.sacola-cab h2{font-size:22px;font-weight:500}
+.item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.item img{width:56px;height:56px;object-fit:cover;background:var(--bg)}
+.item .nome{flex:1;font-size:14px}
+.qtd{display:flex;align-items:center;gap:8px}
+.qtd button{width:28px;height:28px;border:1px solid var(--line)}
+.vazia{color:var(--muted);font-size:14px;padding:24px 0}
+.campo{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.campo input,.campo select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:12px;border-radius:0}
+.sacola-painel .btn{justify-content:center}
+.sacola-painel .aviso{font-size:12px;color:var(--muted)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--ink);color:var(--bg);padding:12px 18px;font-size:14px;transition:opacity .4s,transform .4s var(--ease);pointer-events:none}
+.toast.mostra{opacity:1;transform:translate(-50%,0)}
+
+/* Animações discretas */
+html.js .reveal{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+html.js .reveal.visivel{opacity:1;transform:none}
+.intro{animation:sobe 1.2s var(--ease) both}
+.intro.d1{animation-delay:.15s}
+.intro.d2{animation-delay:.3s}
+@keyframes sobe{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body class="travado">
+
+<!-- Pontos a confirmar com o cliente (herdados do site original, marcados lá como "inferido"):
+     1) número do WhatsApp (61) 98286-1106, inferido de post público do Instagram;
+     2) composição dos combos; 3) afirmações "8 anos" e "promo relâmpago". -->
+
+<div class="idade" id="idade" role="dialog" aria-modal="true" aria-labelledby="idade-titulo">
+  <div class="idade-caixa">
+    <p class="label">18+</p>
+    <h2 id="idade-titulo" style="margin-top:14px">Você tem 18 anos ou mais?</h2>
+    <p>Este site é de uma tabacaria e headshop. O conteúdo e a venda são permitidos somente para maiores de 18 anos.</p>
+    <div class="botoes">
+      <button class="btn primario" id="idade-sim">Sim, tenho 18+</button>
+      <button class="btn" id="idade-nao">Não tenho</button>
+    </div>
+    <p class="idade-msg" id="idade-msg" aria-live="polite"></p>
+  </div>
+</div>
+
+<header id="topo">
+  <div class="wrap nav">
+    <a class="logo" href="#topo"><img src="https://fire-tabacaria-lp.vercel.app/assets/logo.png" alt="Fire Tabacaria"></a>
+    <nav class="links" aria-label="Principal">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#setups">Setups</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#lojas">Lojas</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <div class="nav-dir">
+      <button class="btn pequeno sacola-btn" id="abrir-sacola" aria-controls="sacola">Sacola<span class="n" id="contador">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <p class="label intro">Ceilândia · Samambaia · Delivery no DF</p>
+      <h1 class="intro d1">Acende<br>o <span>rolê.</span></h1>
+      <p class="texto intro d2">Narguilé, carvão, bolação e acessórios de headshop. Duas lojas e entrega rápida pelo WhatsApp.</p>
+      <div class="acoes intro d2">
+        <a class="btn primario zap-link" data-msg="Olá, Fire! Vim pelo site e quero fazer um pedido.">Pedir no WhatsApp</a>
+        <a class="btn" href="#catalogo">Ver catálogo</a>
+      </div>
+      <div class="meta intro d2"><span>Entrega no DF</span><span>Retirada em 2 lojas</span><span>Atendimento no Zap</span></div>
+    </div>
+  </section>
+
+  <section id="manifesto">
+    <div class="wrap">
+      <div class="numeros reveal">
+        <div><b>8</b><span>anos de história</span></div>
+        <div><b>2</b><span>lojas no DF</span></div>
+        <div><b>18+</b><span>sempre</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="catalogo">
+    <div class="wrap">
+      <p class="label reveal">Catálogo</p>
+      <h2 class="titulo reveal">Tudo pro seu setup.</h2>
+      <p class="texto reveal">Escolhe, joga na sacola e finaliza no Zap. A gente confirma o preço do dia e manda entregar.</p>
+      <div class="grade" id="cats-trilho"></div>
+    </div>
+  </section>
+
+  <section id="setups">
+    <div class="wrap">
+      <p class="label reveal">Combos e setups</p>
+      <h2 class="titulo reveal">Monta o rolê sem erro.</h2>
+      <p class="texto reveal">Kits montados pela equipe da Fire. Tá começando, precisa repor ou quer o setup completo? Tem um pra você.</p>
+      <div class="grade combos" id="grade-setup"></div>
+      <p class="nota reveal">Os preços mudam com as promoções relâmpago. Pede no Zap que a gente passa o valor do dia.</p>
+    </div>
+  </section>
+
+  <section id="oferta">
+    <div class="wrap promo reveal">
+      <div>
+        <p class="selo">Promo relâmpago</p>
+        <h2 class="titulo" style="margin-top:12px;font-size:clamp(28px,4vw,44px)">Promoção boa acaba rápido.</h2>
+        <p class="texto">Toda semana sai oferta de carvão, roshs, bandejas, vidros e acessórios, e geralmente vale só por um dia.</p>
+      </div>
+      <a class="btn primario zap-link" data-msg="Olá, Fire! Qual é a promo de hoje?">Ver a promo de hoje</a>
+    </div>
+  </section>
+
+  <section id="delivery">
+    <div class="wrap">
+      <p class="label reveal">Delivery</p>
+      <h2 class="titulo reveal">Do Zap pra sua porta.</h2>
+      <p class="texto reveal">Sem cadastro, sem app e sem enrolação.</p>
+      <div class="passos">
+        <div class="passo reveal"><b>01</b><h3>Escolhe</h3><p>Monta a sacola aqui no site ou manda direto o que você quer.</p></div>
+        <div class="passo reveal"><b>02</b><h3>Manda no Zap</h3><p>A gente confirma o estoque, o valor e a taxa de entrega do seu bairro.</p></div>
+        <div class="passo reveal"><b>03</b><h3>Recebe</h3><p>O pedido chega na sua porta. Tenha um documento em mãos, porque a venda é só para maiores de 18 anos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="wrap">
+      <p class="label reveal">Por dentro da Fire</p>
+      <h2 class="titulo reveal">Vitrine que dá gosto.</h2>
+      <p class="texto reveal">Parede de rosh, vitrine de vidro e balcão cheio de cor. Foto não faz justiça: passa na loja pra ver de perto.</p>
+      <div class="galeria reveal">
+        <img src="https://fire-tabacaria-lp.vercel.app/assets/vitrine.webp" alt="Vitrine da loja" loading="lazy">
+        <div class="duas">
+          <img src="https://fire-tabacaria-lp.vercel.app/assets/rosh-premium.webp" alt="Rosh premium" loading="lazy">
+          <img src="https://fire-tabacaria-lp.vercel.app/assets/fachada.webp" alt="Fachada da loja" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="familia">
+    <div class="wrap dois">
+      <div class="reveal">
+        <p class="label">#FamíliaFire</p>
+        <h2 class="titulo">Não é só loja. É família.</h2>
+        <p class="texto">A Fire cresceu junto com a galera de Ceilândia e Samambaia. Comprou na Fire? Posta o seu setup, marca a @firebsb e usa a #FamíliaFire.</p>
+        <div class="acoes" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
+          <a class="btn" href="https://www.instagram.com/firebsb/" target="_blank" rel="noopener">Seguir a @firebsb</a>
+        </div>
+      </div>
+      <div class="reveal" id="vip">
+        <p class="label">Lista VIP</p>
+        <h2 class="titulo" style="font-size:clamp(28px,4vw,44px)">O Insta cai. O Zap não.</h2>
+        <p class="texto">Nossa conta já foi derrubada duas vezes. Para não perder as promoções relâmpago, os lançamentos e as edições limitadas, entra na lista VIP da Fire no WhatsApp.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
+          <a class="btn primario zap-link" data-msg="Olá, Fire! Quero entrar na lista VIP. Confirmo que tenho 18 anos ou mais.">Entrar na lista VIP</a>
+        </div>
+        <p class="nota">Só para maiores de 18 anos. Para sair, é só pedir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="lojas">
+    <div class="wrap">
+      <p class="label reveal">Nossas lojas</p>
+      <h2 class="titulo reveal">Duas brasas acesas no DF.</h2>
+      <p class="texto reveal">Passa lá, retira o seu pedido ou chama no Zap para confirmar o horário de funcionamento.</p>
+      <div class="lojas reveal">
+        <article class="loja">
+          <p class="label">Loja 01</p>
+          <h3>Ceilândia</h3>
+          <p>QNN 17, Conjunto F, Av. Hélio Prates, Ceilândia, DF</p>
+          <div class="acoes">
+            <a class="btn pequeno" href="https://www.google.com/maps/search/?api=1&query=QNN+17+Conjunto+F+Av+Helio+Prates+Ceilandia+DF" target="_blank" rel="noopener">Como chegar</a>
+            <a class="btn pequeno primario zap-link" data-msg="Olá, Fire! Vim pela loja de Ceilândia.">Chamar no Zap</a>
+          </div>
+        </article>
+        <article class="loja">
+          <p class="label">Loja 02</p>
+          <h3>Samambaia</h3>
+          <p>QN 204, Samambaia, DF</p>
+          <div class="acoes">
+            <a class="btn pequeno" href="https://www.google.com/maps/search/?api=1&query=QN+204+Samambaia+DF" target="_blank" rel="noopener">Como chegar</a>
+            <a class="btn pequeno primario zap-link" data-msg="Olá, Fire! Vim pela loja de Samambaia.">Chamar no Zap</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <p class="label reveal">Dúvidas</p>
+      <h2 class="titulo reveal">Pergunta que a gente responde.</h2>
+      <p class="texto reveal">Não achou? Chama no Zap.</p>
+      <div class="faq reveal">
+        <details><summary>Preciso ter 18 anos para comprar?</summary><p>Sim. A venda é proibida para menores de 18 anos, na loja e no delivery. Podemos pedir um documento com foto na entrega ou no balcão.</p></details>
+        <details><summary>Vocês entregam no meu bairro?</summary><p>Atendemos Ceilândia, Samambaia e outras regiões do DF. Manda o seu bairro no WhatsApp que a gente confirma a taxa e o prazo na hora.</p></details>
+        <details><summary>Quais são as formas de pagamento?</summary><p>PIX e dinheiro. Para outras formas, confirme no atendimento pelo WhatsApp.</p></details>
+        <details><summary>Por que o site não mostra preço?</summary><p>Porque a Fire vive de promoção relâmpago e o preço muda rápido. Você monta a sacola aqui e a gente passa o valor atualizado no Zap.</p></details>
+        <details><summary>Posso pedir e retirar na loja?</summary><p>Pode. Faz o pedido pelo WhatsApp e retira na loja de Ceilândia ou na de Samambaia.</p></details>
+        <details><summary>Vocês vendem vape ou pod?</summary><p>Não. Cigarro eletrônico é proibido no Brasil pela Anvisa e não faz parte do catálogo da Fire.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="final">
+    <div class="wrap">
+      <p class="label reveal">Pedido</p>
+      <h2 class="titulo reveal">Bora acender?</h2>
+      <p class="texto reveal">A sacola está a um clique do seu Zap. A Fire cuida do resto.</p>
+      <div class="reveal" style="margin-top:40px">
+        <a class="btn primario zap-link" id="final-zap">Fazer meu pedido</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="colunas">
+      <div>
+        <h4>Fire Tabacaria</h4>
+        <p>Tabacaria e headshop com 8 anos de história no DF. Narguilé, carvão, bolação, vidros e acessórios.</p>
+      </div>
+      <div>
+        <h4>Ceilândia</h4>
+        <p>QNN 17, Conjunto F</p>
+        <p>Av. Hélio Prates, Ceilândia, DF</p>
+      </div>
+      <div>
+        <h4>Samambaia</h4>
+        <p>QN 204, Samambaia, DF</p>
+      </div>
+      <div>
+        <h4>Fale com a Fire</h4>
+        <p>WhatsApp: (61) 98286-1106</p>
+        <p>Instagram: @firebsb</p>
+      </div>
+    </div>
+    <p class="aviso">PROIBIDO PARA MENORES DE 18 ANOS. Venda de produtos fumígenos proibida para menores (Lei 9.294/96 e ECA). Não comercializamos cigarros eletrônicos. © <span id="ano">2026</span> Fire Tabacaria.</p>
+  </div>
+</footer>
+
+<aside class="sacola" id="sacola" aria-label="Sacola de pedido">
+  <div class="sacola-fundo" id="sacola-fundo"></div>
+  <div class="sacola-painel">
+    <div class="sacola-cab">
+      <h2>Sua sacola</h2>
+      <button class="btn pequeno" id="fechar-sacola" aria-label="Fechar sacola">×</button>
+    </div>
+    <div id="sacola-itens"></div>
+    <label class="campo">Seu bairro / região
+      <input id="bairro" type="text" placeholder="Ex.: Ceilândia Sul">
+    </label>
+    <label class="campo">Como quer receber?
+      <select id="receber">
+        <option>Delivery</option>
+        <option>Retirar na loja de Ceilândia</option>
+        <option>Retirar na loja de Samambaia</option>
+      </select>
+    </label>
+    <a class="btn primario" id="finalizar" target="_blank" rel="noopener">Finalizar no WhatsApp</a>
+    <p class="aviso">Ao finalizar, você confirma que tem 18 anos ou mais.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+document.documentElement.classList.add('js');
+(() => {
+  /* Imagens do site original. Trocar pelo caminho local depois de copiar a pasta assets/. */
+  const ASSETS = 'https://fire-tabacaria-lp.vercel.app/assets/';
+  const WHATS = '5561982861106';
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const zap = msg => `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
+  $('#ano').textContent = new Date().getFullYear();
+  $$('.zap-link').forEach(a => a.href = zap(a.dataset.msg || 'Olá, Fire! Vim pelo site.'));
+  $('#final-zap').href = zap('Olá, Fire! Quero fazer um pedido.');
+
+  /* Dados (composição dos combos é sugestão, validar com o cliente) */
+  const categorias = [
+    { id: 'narguile', nome: 'Narguilés', desc: 'Do compacto ao premium, de vários tamanhos, cores e edições especiais.', img: 'narguiles' },
+    { id: 'rosh', nome: 'Roshs', desc: 'Cerâmica, silicone e linha premium, para todo tipo de sessão.', img: 'roshs' },
+    { id: 'acessorios', nome: 'Pratos, stems e mangueiras', desc: 'Reposição e upgrade para deixar o seu narguilé com a sua cara.', img: 'acessorios' },
+    { id: 'carvao', nome: 'Carvão de coco', desc: 'Carvão de coco que acende rápido e segura a brasa.', img: 'carvao' },
+    { id: 'bolacao', nome: 'Bolação', desc: 'Sedas, piteiras, dichavadores, cases e bags.', img: 'kit-bolacao' },
+    { id: 'vidros', nome: 'Vidros', desc: 'Bongs e peças de vidro para quem curte um setup bonito.', img: 'vidros' },
+    { id: 'silicones', nome: 'Silicones e potes', desc: 'Potes, cases e acessórios de silicone coloridos.', img: 'silicones' },
+    { id: 'pincas', nome: 'Pinças e piteiras', desc: 'Pinças, piteiras e bocais de narguilé em várias cores.', img: 'piteiras' }
+  ];
+  const setups = [
+    { id: 'setup-iniciante', nome: 'Setup Iniciante', tag: 'Primeiro narguilé', itens: ['Narguilé', 'Rosh', 'Mangueira e pinça', 'Carvão de coco'], img: 'narguiles' },
+    { id: 'kit-bolacao', nome: 'Kit Bolação', tag: 'Headshop', itens: ['Case', 'Dichavador', 'Piteiras', 'Sedas', 'Isqueiro'], img: 'kit-bolacao' },
+    { id: 'combo-brasa', nome: 'Combo Brasa', tag: 'Reposição', itens: ['Carvão de coco', 'Prato ou pad', 'Mangueira', 'Papel-alumínio ou controlador'], img: 'carvao' },
+    { id: 'setup-premium', nome: 'Setup Premium', tag: 'Completo', itens: ['Narguilé linha premium', 'Rosh de cerâmica', 'Acessórios completos', 'Bolsa ou case'], img: 'rosh-premium' }
+  ];
+  const catalogo = {};
+  categorias.forEach(c => catalogo[c.id] = { nome: c.nome, img: c.img });
+  setups.forEach(s => catalogo[s.id] = { nome: s.nome, img: s.img });
+
+  $('#cats-trilho').innerHTML = categorias.map(c => `
+    <article class="card reveal">
+      <div class="foto"><img src="${ASSETS}${c.img}.webp" alt="${c.nome}" loading="lazy"></div>
+      <div class="corpo">
+        <h3>${c.nome}</h3>
+        <p>${c.desc}</p>
+        <button class="btn add" data-add="${c.id}">Adicionar à sacola</button>
+      </div>
+    </article>`).join('');
+
+  $('#grade-setup').innerHTML = setups.map(s => `
+    <article class="card reveal">
+      <div class="foto"><img src="${ASSETS}${s.img}.webp" alt="${s.nome}" loading="lazy"></div>
+      <div class="corpo">
+        <p class="label">${s.tag}</p>
+        <h3>${s.nome}</h3>
+        <ul>${s.itens.map(i => `<li>${i}</li>`).join('')}</ul>
+        <button class="btn add" data-add="${s.id}">Quero esse</button>
+      </div>
+    </article>`).join('');
+
+  /* Confirmação de idade: só um clique, não é verificação real */
+  const idade = $('#idade');
+  const liberar = () => { idade.classList.add('saiu'); document.body.classList.remove('travado'); };
+  try { if (localStorage.getItem('fire18') === 'sim') { idade.style.transition = 'none'; liberar(); } } catch (e) {}
+  $('#idade-sim').addEventListener('click', () => { try { localStorage.setItem('fire18', 'sim'); } catch (e) {} liberar(); });
+  $('#idade-nao').addEventListener('click', () => { $('#idade-msg').textContent = 'Valeu pela sinceridade! Volta quando fizer 18.'; });
+
+  /* Cabeçalho */
+  const topo = $('#topo');
+  addEventListener('scroll', () => topo.classList.toggle('rolou', scrollY > 20), { passive: true });
+
+  /* Sacola (salva no navegador) */
+  let sacola = {};
+  try { sacola = JSON.parse(localStorage.getItem('fireSacola') || '{}'); } catch (e) {}
+  const salvar = () => { try { localStorage.setItem('fireSacola', JSON.stringify(sacola)); } catch (e) {} };
+  const total = () => Object.values(sacola).reduce((a, b) => a + b, 0);
+  const render = () => {
+    const ids = Object.keys(sacola).filter(id => catalogo[id]);
+    const n = total();
+    const cont = $('#contador');
+    cont.textContent = n; cont.classList.toggle('tem', n > 0);
+    $('#sacola-itens').innerHTML = ids.length ? ids.map(id => `
+      <div class="item">
+        <img src="${ASSETS}${catalogo[id].img}.webp" alt="">
+        <div class="nome">${catalogo[id].nome}</div>
+        <div class="qtd"><button data-menos="${id}" aria-label="Diminuir">−</button><span>${sacola[id]}</span><button data-mais="${id}" aria-label="Aumentar">+</button></div>
+      </div>`).join('') : '<div class="vazia">Sua sacola está vazia. Escolhe algo no catálogo.</div>';
+    const linhas = ids.map(id => `• ${sacola[id]}x ${catalogo[id].nome}`).join('\n');
+    const bairro = $('#bairro').value.trim();
+    const msg = `Olá, Fire! Vim pelo site e quero:\n${linhas || '• (vou escolher com vocês)'}\n\nRecebimento: ${$('#receber').value}${bairro ? `\nBairro: ${bairro}` : ''}\n\nConfirmo que tenho 18 anos ou mais. Qual o valor do dia?`;
+    $('#finalizar').href = zap(msg);
+  };
+  let toastT;
+  const toast = txt => {
+    const t = $('#toast'); t.innerHTML = txt; t.classList.add('mostra');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('mostra'), 2200);
+  };
+  const abrir = () => document.body.classList.add('sacola-aberta');
+  const fechar = () => document.body.classList.remove('sacola-aberta');
+  $('#abrir-sacola').addEventListener('click', abrir);
+  $('#fechar-sacola').addEventListener('click', fechar);
+  $('#sacola-fundo').addEventListener('click', fechar);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+  $('#bairro').addEventListener('input', render);
+  $('#receber').addEventListener('change', render);
+  document.addEventListener('click', e => {
+    const add = e.target.closest('[data-add]');
+    if (add) {
+      const id = add.dataset.add;
+      sacola[id] = (sacola[id] || 0) + 1; salvar(); render();
+      toast(`<b>${catalogo[id].nome}</b> foi para a sacola`);
+    }
+    const mais = e.target.closest('[data-mais]'), menos = e.target.closest('[data-menos]');
+    if (mais) { sacola[mais.dataset.mais]++; salvar(); render(); }
+    if (menos) { const id = menos.dataset.menos; sacola[id]--; if (sacola[id] <= 0) delete sacola[id]; salvar(); render(); }
+  });
+  render();
+
+  /* Animações discretas ao rolar */
+  const io = new IntersectionObserver(entradas => entradas.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visivel'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  $$('.reveal').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
