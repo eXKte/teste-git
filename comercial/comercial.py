@@ -386,7 +386,9 @@ def cena_fim(c, f):
         F = fonte('Geist', 64); url = 'nucleo-estudio-beta'; w = F.measureText(url) + 96
         c.save(); c.translate(540, 960); c.scale(b, b)
         c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2, -60, w, 120), 60, 60, tinta(0xFFFFFFFF)); c.drawString(url, -w / 2 + 48, 21, F, tinta(NOITE)); c.restore()
-    texto(c, ['este comercial também é 100% código'], fonte('Geist', 36), 540, 1078, i - 38, 0xFFD9D6E6, passo=2)
+    texto(c, ['cada imagem deste vídeo é 100% código'], fonte('Geist', 36), 540, 1078, i - 38, 0xFFD9D6E6, passo=2)
+    # crédito exigido pela licença da música
+    texto(c, ['Música: "Fork and Spoon", Kevin MacLeod (incompetech.com), CC BY 4.0'], fonte('Geist', 24), 540, 1136, i - 44, 0xFFA5A1B8, passo=1)
 
 
 def desenha(f):

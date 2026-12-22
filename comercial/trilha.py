@@ -1,6 +1,8 @@
-"""Efeitos sonoros do comercial (20 s), sem música: papel, toque, impacto e vento, feitos de ruído filtrado."""
+"""Som do comercial (20 s): a música (musica.py) e os efeitos de papel, toque, impacto e vento, feitos de ruído filtrado."""
 import wave
 import numpy as np
+
+import musica
 
 SR, DUR = 48000, 20
 rng = np.random.default_rng(7)
@@ -73,7 +75,8 @@ def faz(caminho):
         mix[c] += np.fft.irfft(np.fft.rfft(reverb[c], n) * np.fft.rfft(ir, n), n)[: SR * DUR] * .7
     mix = np.tanh(mix * 2.2)                 # segura os impactos para o papel e os toques aparecerem
     mix[:, -SR // 5:] *= np.linspace(1, 0, SR // 5)
-    mix *= .32                              # volume geral: baixo de propósito, os efeitos só acompanham
+    mix = np.tanh((musica.faz() * 1.5 + mix * .2) * 1.1) * .84      # a música na frente, os efeitos por baixo
+    mix[:, -SR // 5:] *= np.linspace(1, 0, SR // 5)
     with wave.open(str(caminho), 'wb') as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((mix.T * 32767).astype('<i2').tobytes())
