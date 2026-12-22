@@ -12,7 +12,7 @@ const TELAS = { capa: [432, 768, 3], dany: [432, 900, 2], danyfim: [432, 900, 2]
 const [width, height, deviceScaleFactor] = TELAS[cena];
 
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const p = await b.newPage({ viewport: { width, height }, deviceScaleFactor, isMobile: true, hasTouch: true, locale: 'pt-BR', bypassCSP: cena === 'capa' });
+const p = await b.newPage({ viewport: { width, height }, deviceScaleFactor, isMobile: true, hasTouch: true, locale: 'pt-BR', bypassCSP: cena === 'capa' || cena === 'easy' });
 
 // Relógio: corre normal até __congela(); depois só anda com __passo(ms).
 await p.addInitScript(() => {
@@ -116,6 +116,8 @@ if (cena === 'danyfim' || cena === 'easyfim') {
 }
 
 if (cena === 'easy') {
+  // no celular o cartão da OS cobre o topo do gabinete; aqui o PC precisa aparecer inteiro
+  await p.addStyleTag({ content: '.renascer-texto,.zap-flutua{visibility:hidden!important}.renascer-3d{top:30%!important;bottom:3%!important}' });
   const [topo, alt] = await p.evaluate(() => { const e = document.querySelector('.cena-renascer'); return [e.getBoundingClientRect().top + scrollY, e.offsetHeight - innerHeight]; });
   await rolaPara(topo + 4); await p.waitForTimeout(6000);
   await p.evaluate(() => window.__congela());

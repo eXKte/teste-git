@@ -196,8 +196,8 @@ def cena_easy(c, f):
     c.save(); c.translate(540, 1300); c.scale(e, e); c.translate(-540, -1300); c.drawImageRect(img, skia.Rect(L, A), SUAVE); c.restore()
     c.drawColor(skia.Color(18, 22, 28, int(225 * (1 - sst(46, 62, i)))))
     bloco(c, ['ISTO', 'TAMBÉM', 'NÃO.'], 600, i - 4, (0xFFF4EFE4, 0xFFF4EFE4, 0xFFFF3B30), 44, passo=6)
-    etiqueta(c, 'É uma bancada.', 540, 1700, i - 56, 66, 0xFFD0110F, 0xFFFFFFFF, gira=-2)
-    etiqueta(c, 'E o PC renasce na tela.', 540, 1700, i - 134, 99, 0xFFD0110F, 0xFFFFFFFF, gira=2)
+    etiqueta(c, 'É uma bancada.', 540, 440, i - 56, 66, 0xFFD0110F, 0xFFFFFFFF, gira=-2)
+    etiqueta(c, 'E o PC renasce na tela.', 540, 440, i - 134, 99, 0xFFD0110F, 0xFFFFFFFF, gira=2)
     if i < 20:
         s = skia.Surface(L, A); cena_dany(s.getCanvas(), f); k = sst(-3, 20, i)
         c.save(); c.concat(plano(0, 960, 1, ry=100 * k, rz=-5 * k, eixo=(0, 960), d=3600))
