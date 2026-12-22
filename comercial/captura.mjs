@@ -1,5 +1,5 @@
 // Grava os sites publicados quadro a quadro (60 fps exatos), com o relógio da página sob controle.
-// uso: node captura.mjs <capa|dany|danyfim|easy|easyfim|mergulho|nucleo>   ->   quadros/<cena>/*
+// uso: node captura.mjs <capa|dany|danyfim|easy|easyfim|mergulho>   ->   quadros/<cena>/*
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
 const { chromium } = createRequire('/')('playwright');
@@ -8,7 +8,7 @@ const cena = process.argv[2], pasta = new URL(`quadros/${cena}/`, import.meta.ur
 mkdirSync(pasta, { recursive: true });
 const DANY = 'https://dany-magazine.vercel.app/', EASY = 'https://easytech-df.vercel.app/', NUCLEO = 'https://nucleo-estudio-beta.vercel.app/?lang=pt';
 const SITE = { capa: DANY, dany: DANY, danyfim: DANY, easy: EASY, easyfim: EASY }[cena] ?? NUCLEO;
-const TELAS = { capa: [432, 768, 3], dany: [432, 900, 2], danyfim: [432, 900, 2], easy: [432, 768, 2.5], easyfim: [432, 900, 2], mergulho: [432, 768, 2.5], nucleo: [432, 900, 2] };
+const TELAS = { capa: [432, 768, 3], dany: [432, 900, 2], danyfim: [432, 900, 2], easy: [432, 768, 2.5], easyfim: [432, 900, 2], mergulho: [432, 768, 2.5] };
 const [width, height, deviceScaleFactor] = TELAS[cena];
 
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -80,6 +80,13 @@ if (cena === 'capa') {
     await p.evaluate(k => { document.body.className = k; }, k);
     await p.screenshot({ path: `${pasta}${nome}.png`, omitBackground: true, clip });
   }
+  // os desenhos que flutuam em volta do caderno, um arquivo por objeto
+  const svgs = await p.evaluate(() => [...document.querySelectorAll('.objeto svg')].map(e => e.outerHTML));
+  for (const [i, svg] of svgs.entries()) {
+    await p.evaluate(h => { document.body.className = ''; document.body.innerHTML = `<div id="o" style="visibility:visible!important;position:fixed;left:0;top:0;width:110px">${h}</div>`; }, svg);
+    await p.addStyleTag({ content: '#o,#o *{visibility:visible!important}#o svg{width:110px;height:auto;display:block;overflow:visible}' });
+    await p.locator('#o').screenshot({ path: `${pasta}objeto${i}.png`, omitBackground: true });
+  }
 }
 
 if (cena === 'dany') {
@@ -127,15 +134,7 @@ if (cena === 'easy') {
 if (cena === 'mergulho') {
   await p.evaluate(() => window.__congela());
   // depois do toque o tempo corre 1,25x para o clarão cair na batida
-  await grava(330, async i => { if (i === 90) await p.evaluate(() => document.querySelector('.rolar').click()); }, i => i < 90 ? F : F * 1.25);
+  await grava(460, async i => { if (i === 90) await p.evaluate(() => document.querySelector('.rolar').click()); }, i => i < 90 ? F : F * 1.25);
 }
 
-if (cena === 'nucleo') {
-  const alvo = await p.evaluate(() => { const e = [...document.querySelectorAll('h2,h3')].find(e => /games/i.test(e.textContent)); return e.getBoundingClientRect().top + scrollY - 420; });
-  await p.evaluate(v => (window.__lenis ? __lenis.scrollTo(v, { immediate: true, force: true }) : scrollTo(0, v)), alvo);
-  await p.waitForTimeout(3000); await p.evaluate(() => window.__congela());
-  const total = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
-  console.log('alvo', alvo, 'total', total);
-  await grava(210, async i => p.evaluate(v => (window.__lenis ? __lenis.scrollTo(v, { immediate: true, force: true }) : scrollTo(0, v)), alvo + 2300 * suave(i / 200)));
-}
 await b.close();

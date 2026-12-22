@@ -39,60 +39,72 @@ def sobe(d, p=2.5): t = tempo(d) / d; return (ruido(d, 200, 1500) * (1 - t) + ru
 def passa(d=.4): t = tempo(d) / d; return ruido(d, 500, 6000) * np.sin(np.pi * t) ** 2
 
 
-# 0-3,5 s  gancho: pancada, tique-taque, a capa abre
-poe(pancada(1.4), 0, .75, eco=.3)
-for i in range(4): poe(bumbo(), i * .5, .55); poe(chimbal(), i * .5 + .25, .22, .3)
-for t, m in ((0, 72), (.25, 72), (.5, 75), (1, 72), (1.25, 72), (1.5, 79)): poe(marimba(m), t, .3, -.2, .3)
-poe(passa(.7), 1.95, .5, -.4, .2)
-for i, m in enumerate((72, 76, 79, 84, 88)): poe(marimba(m), 2 + i * .125, .3, i * .15 - .3, .5)
-poe(sobe(.75), 2.75, .3)
+martelo = lambda: (lambda t: (np.sin(2 * np.pi * 1870 * t) + .7 * np.sin(2 * np.pi * 2930 * t)) * np.exp(-t * 28))(tempo(.3))
 
-# 3,5-6,5 s  Dany: marimba saltitante; cada toque na tela tem som
+# 0-2,5 s  gancho: pancada, a capa abre e os desenhos saltam
+poe(pancada(1.0), 0, .75, eco=.3)
+for i in range(5): poe(bumbo(), i * .5, .6); poe(chimbal(), i * .5 + .25, .25, .3)
+for t, m in ((0, 72), (.25, 72), (.5, 75), (.75, 79)): poe(marimba(m), t, .32, -.2, .3)
+poe(passa(.6), .85, .55, -.4, .2)
+for i, m in enumerate((72, 76, 79, 84, 88, 91, 96)): poe(marimba(m), 1.15 + i * .07, .28, i * .2 - .6, .5)
+poe(sobe(.7), 1.8, .35)
+
+# 2,5-5,5 s  Dany: marimba saltitante; cada toque na tela tem som
 for b in range(6):
-    t = 3.5 + b * .5
+    t = 2.5 + b * .5
     poe(bumbo(), t, .75); poe(chimbal(), t + .25, .25, .3); poe(chimbal(.03), t + .125, .1, -.3)
     if b % 2: poe(palma(), t, .4, eco=.2)
     raiz = (48, 48, 45, 45, 41, 43)[b]
     poe(grave(raiz - 12, .2), t, .3); poe(grave(raiz, .1), t + .375, .22)
     for k, g in enumerate((12, 16, 19, 24)): poe(marimba(raiz + 12 + g - (1 if raiz == 45 and g == 16 else 0), .3), t + k * .125, .2, (-1) ** k * .4, .25)
-for t, m in ((4, 76), (4.75, 84), (5, 86), (5.25, 88), (5.75, 91)): poe(estalo(m), t, .55, .1, .3)
+for t, m in ((3, 76), (3.75, 84), (4, 86), (4.25, 88), (4.75, 91)): poe(estalo(m), t, .55, .1, .3)
 
-# 6,5-10 s  EasyTech: a página vira, batida mecânica; cada carimbo é uma martelada
-poe(passa(.45), 6.35, .7, -.2, .2); poe(pancada(1.0), 6.5, .8, eco=.3)
+# 5,5-9 s  EasyTech: a página vira, batida mecânica; cada etapa do conserto é uma martelada
+poe(passa(.45), 5.35, .7, -.2, .2); poe(pancada(1.0), 5.5, .8, eco=.3)
 for b in range(7):
-    t = 6.5 + b * .5
+    t = 5.5 + b * .5
     poe(bumbo(52), t, .75); poe(chimbal(), t + .25, .3, .3); poe(chimbal(.03), t + .375, .16, -.3)
     if b % 2: poe(palma(), t, .45, eco=.2)
     for k in range(4): poe(grave((33, 33, 36, 36, 29, 29, 31)[b], .09), t + k * .125, .3)
     if b > 1: poe(marimba((69, 72, 76, 72, 77, 79, 83)[b], .3), t + .125, .22, .3, .4)
-martelo = lambda: (lambda t: (np.sin(2 * np.pi * 1870 * t) + .7 * np.sin(2 * np.pi * 2930 * t)) * np.exp(-t * 28))(tempo(.3))
-for t in (7.95, 8.55, 9.15): poe(martelo(), t, .22, .2, .5); poe(bumbo(80, .12), t, .4)
+for t in (6.95, 7.55, 8.15): poe(martelo(), t, .22, .2, .5); poe(bumbo(80, .12), t, .4)
 
-# 10-11,5 s  tudo é sugado; "nem isto"
-t = tempo(1.0); poe(np.sin(2 * np.pi * 700 * (1 - np.exp(-3 * t)) / 3) * (1 - t) * .5, 10, .5, eco=.5)
-poe(sobe(1.0, 3), 10, .6, eco=.2)
-poe(pancada(2.4), 11, 1, eco=.5)
-poe(pad((33, 40, 45), 3.5, .4), 11, .3, eco=.4)
+# 9-10,5 s  tudo é sugado; "nem isto"
+t = tempo(1.0); poe(np.sin(2 * np.pi * 700 * (1 - np.exp(-3 * t)) / 3) * (1 - t) * .5, 9, .5, eco=.5)
+poe(sobe(1.0, 3), 9, .6, eco=.2)
+poe(pancada(2.4), 10, 1, eco=.5)
+poe(pad((33, 40, 45), 3.5, .4), 10, .3, eco=.4)
 
-# 11,5-14,5 s  mergulho: pulso que acelera até o clarão
-t = 11.5
-while t < 14.35: poe(bumbo(42, .25), t, .35 + .4 * (t - 11.5) / 3); t += max(.11, .5 - .14 * (t - 11.5))
-poe(sobe(3.0, 3), 11.5, .75, eco=.2)
-g = tempo(2.95); poe(np.sin(2 * np.pi * np.cumsum(55 * 2 ** (g / 2.95 * 3)) / SR) * (g / 2.95) ** 2, 11.5, .22, eco=.4)
+# 10,5-13,5 s  mergulho: pulso que acelera até o clarão
+t = 10.5
+while t < 13.35: poe(bumbo(42, .25), t, .35 + .4 * (t - 10.5) / 3); t += max(.11, .5 - .14 * (t - 10.5))
+poe(sobe(3.0, 3), 10.5, .75, eco=.2)
+g = tempo(2.95); poe(np.sin(2 * np.pi * np.cumsum(55 * 2 ** (g / 2.95 * 3)) / SR) * (g / 2.95) ** 2, 10.5, .22, eco=.4)
 
-# 14,5-20 s  luz: acordes cheios, fechamento em dó
-poe(pancada(2.6), 14.5, 1.1, eco=.6)
-acordes = ((14.5, .5, (57, 60, 64, 69), 33), (15, 1, (53, 57, 60, 65), 29), (16, 1, (55, 59, 62, 67), 31), (17, 1, (57, 60, 64, 72), 33), (18, 1, (53, 57, 60, 69), 29), (19, 1, (48, 55, 64, 72), 36))
-for t, d, notas, raiz in acordes:
+# 13,5-16 s  luz: acordes cheios
+poe(pancada(2.6), 13.5, 1.1, eco=.6); poe(passa(), 14.15, .5, .4)
+for t, d, notas, raiz in ((13.5, .5, (57, 60, 64, 69), 33), (14, 1, (53, 57, 60, 65), 29), (15, 1, (55, 59, 62, 67), 31)):
     poe(pad(notas, d), t, .34, eco=.35)
-    if t < 19:
-        for k in range(int(d * 8)): poe(marimba(notas[k % 4] + 12, .3), t + k * .125, .17, (-1) ** k * .5, .4)
-        for k in range(int(d * 4)): poe(grave(raiz, .2), t + k * .25, .3)
-        if t >= 15:
-            for k in range(2): poe(bumbo(), t + k * .5, .8); poe(chimbal(), t + k * .5 + .25, .28, .3)
-            poe(palma(), t + .5, .45, eco=.25)
-poe(passa(), 15.15, .5, .4); poe(passa(), 17.3, .5, -.4); poe(pancada(1.0), 17.5, .5, eco=.3)
-poe(bumbo(), 19, .9); poe(grave(36, .9), 19, .3); poe(marimba(84, 1), 19, .35, eco=.8)
+    for k in range(int(d * 8)): poe(marimba(notas[k % 4] + 12, .3), t + k * .125, .17, (-1) ** k * .5, .4)
+    for k in range(int(d * 4)): poe(grave(raiz, .2), t + k * .25, .3)
+    for k in range(int(d * 2)): poe(bumbo(), t + k * .5, .8); poe(chimbal(), t + k * .5 + .25, .28, .3)
+    if d == 1: poe(palma(), t + .5, .45, eco=.25)
+
+# 16-18 s  um negócio por batida: corte seco, acorde curto que sobe a cada troca
+for b, (raiz, notas) in enumerate(((36, (60, 64, 67)), (38, (62, 65, 69)), (40, (64, 67, 71)), (43, (67, 71, 74)))):
+    t = 16 + b * .5
+    poe(passa(.2), t - .1, .5, (-1) ** b * .5); poe(bumbo(50), t, .95); poe(palma(), t, .5, eco=.2); poe(estalo(72 + b * 4), t, .5)
+    poe(pad(notas, .2, .005), t, .5, eco=.3); poe(grave(raiz, .16), t, .4); poe(grave(raiz, .1), t + .25, .3)
+    for k in range(4): poe(marimba(notas[k % 3] + 12 * (1 + k // 3), .25), t + k * .125, .22, (-1) ** k * .5, .3)
+    poe(chimbal(), t + .25, .3, .3); poe(bumbo(), t + .375, .4)
+poe(sobe(.5), 17.5, .5)
+
+# 18-20 s  a pergunta e o link, em dó
+poe(pancada(2.0), 18, 1, eco=.5); poe(pad((48, 55, 64, 67, 72), 2.0, .02), 18, .45, eco=.4)
+for i, m in enumerate((72, 76, 79, 84)): poe(marimba(m, .6), 18 + i * .125, .3, i * .3 - .45, .5)
+poe(estalo(88), 18.45, .5, eco=.4); poe(bumbo(), 18.5, .6); poe(palma(), 18.5, .4, eco=.3)
+for i, m in enumerate((79, 84, 88, 91)): poe(marimba(m, .8), 19 + i * .125, .26, .45 - i * .3, .6)
+poe(bumbo(), 19, .8); poe(grave(36, .7), 19, .3)
 
 
 def faz(caminho):
