@@ -1,8 +1,7 @@
-"""Narração do Reel: grava duas tomadas de cada fala, fica com a melhor e guarda o tempo de cada palavra em quadros/voz.json.
+"""Narração do Reel em português do Brasil: grava cada fala e guarda o tempo de cada palavra em quadros/voz.json.
 
   python narracao.py "<modelo>" "<como se pronuncia>"
-Requer: pip install qwen-tts kokoro faster-whisper soundfile. A voz não é de ninguém: nasce de uma voz sintética brasileira (Kokoro)
-e ganha entonação na Qwen3-TTS (as duas têm licença Apache 2.0).
+Requer: pip install kokoro faster-whisper soundfile. A voz é sintética (Kokoro, licença Apache 2.0), não é de ninguém.
 """
 import difflib
 import json
@@ -23,7 +22,6 @@ FALAS = ['Esse vídeo não foi editado. Foi escrito.',
          'Olha como ficou.',
          'E esse vídeo que você tá vendo agora? Também é código. Até essa voz.',
          'E você, pediria o quê?']
-REF = 'Bom dia, gente! Hoje de tarde eu tive uma ideia diferente: editar o vídeo de verdade, direto do meu computador.'
 NUM = dict(zip('0123456789', 'zero um dois três quatro cinco seis sete oito nove'.split()))
 falado = lambda s: re.sub(r'(\d)\.(\d)', lambda m: f'{NUM[m[1]]} ponto {NUM[m[2]]}', s)
 limpa = lambda s: re.sub(r'[^\w ]', '', s.lower())
@@ -34,30 +32,21 @@ def em16k(a):
 
 
 def grava():
-    import torch
     from kokoro import KPipeline
-    from qwen_tts import Qwen3TTSModel
-    sf.write(Q / 'ref.wav', np.concatenate([x[2] for x in KPipeline(lang_code='p', repo_id='hexgrad/Kokoro-82M')(REF, voice='pm_santa')]), 24000)
-    m = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', device_map='cpu', dtype=torch.float32)
-    voz = m.create_voice_clone_prompt(ref_audio=str(Q / 'ref.wav'), ref_text=REF)
+    le = KPipeline(lang_code='p', repo_id='hexgrad/Kokoro-82M')          # 'p' é pt-BR: "gentchi", "vídjiu", "comerciau"
     for n, s in enumerate(FALAS):
-        for tomada in range(2):
-            if (Q / f'fala{n}_{tomada}.wav').exists(): continue          # para regravar, apague o arquivo
-            torch.manual_seed(10 * n + tomada + 100); w, sr = m.generate_voice_clone(text=falado(s.replace(MODELO, sys.argv[2])), language='Portuguese', voice_clone_prompt=voz, max_new_tokens=40 + 2 * len(s))   # o limite corta tomada que dispara
-            sf.write(Q / f'fala{n}_{tomada}.wav', w[0], sr); print('fala', n, tomada, round(len(w[0]) / sr, 2), flush=True)
+        sf.write(Q / f'fala{n}.wav', np.concatenate([x.audio for x in le(falado(s.replace(MODELO, sys.argv[2])), voice='pm_santa')]), 24000)
 
 
-def escolhe():
-    """Fica com a tomada que o reconhecedor entende melhor; devolve [(arquivo, [[palavra na tela, ini, fim]])]."""
+def alinha():
+    """Ouve cada fala e acha o tempo de cada palavra que aparece na tela."""
     from faster_whisper import WhisperModel
     ouve = WhisperModel('small', device='cpu', compute_type='int8'); saida = []
     for n, s in enumerate(FALAS):
-        op = []
-        for a in sorted(Q.glob(f'fala{n}_*.wav')):
-            ws = [w for g in ouve.transcribe(em16k(a), language='pt', word_timestamps=True, initial_prompt=falado(s))[0] for w in g.words]
-            dito = [limpa(w.word).strip() for w in ws]; alvo = limpa(falado(s)).split()
-            sm = difflib.SequenceMatcher(None, alvo, dito); op.append((sm.ratio(), a, ws, sm, ' '.join(dito)))
-        nota, a, ws, sm, dito = max(op, key=lambda o: o[0]); print(n, round(nota, 2), a.name, '|', dito, flush=True)
+        a = Q / f'fala{n}.wav'
+        ws = [w for g in ouve.transcribe(em16k(a), language='pt', word_timestamps=True, initial_prompt=falado(s))[0] for w in g.words]
+        dito = [limpa(w.word).strip() for w in ws]; sm = difflib.SequenceMatcher(None, limpa(falado(s)).split(), dito)
+        print(n, round(sm.ratio(), 2), '|', ' '.join(dito), flush=True)
         alvo = limpa(falado(s)).split(); t = [None] * len(alvo)
         for i, j, k in sm.get_matching_blocks():
             for q in range(k): t[i + q] = (ws[j + q].start, ws[j + q].end)
@@ -86,5 +75,5 @@ def agenda(falas):
 
 
 if __name__ == '__main__':
-    if '--so-escolhe' not in sys.argv: grava()
-    escolhe()
+    grava()
+    alinha()
