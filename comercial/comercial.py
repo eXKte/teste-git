@@ -383,9 +383,9 @@ def cena_fim(c, f):
     bloco(c, ['E O SEU,', 'VAI SER', 'O QUÊ?'], 236, i + 1, (0xFFFFFFFF, 0xFFFFFFFF, 0xFFFF7A1A), passo=5)
     b = mola(26, i, 24)
     if b > 0:
-        F = fonte('Geist', 50); url = 'nucleo-estudio-beta.vercel.app'; w = F.measureText(url) + 96
+        F = fonte('Geist', 64); url = 'nucleo-estudio-beta'; w = F.measureText(url) + 96
         c.save(); c.translate(540, 960); c.scale(b, b)
-        c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2, -60, w, 120), 60, 60, tinta(0xFFFFFFFF)); c.drawString(url, -w / 2 + 48, 17, F, tinta(NOITE)); c.restore()
+        c.drawRoundRect(skia.Rect.MakeXYWH(-w / 2, -60, w, 120), 60, 60, tinta(0xFFFFFFFF)); c.drawString(url, -w / 2 + 48, 21, F, tinta(NOITE)); c.restore()
     texto(c, ['este comercial também é 100% código'], fonte('Geist', 36), 540, 1078, i - 38, 0xFFD9D6E6, passo=2)
 
 
